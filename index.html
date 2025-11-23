@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta viewport="width=device-width, initial-scale=1.0">
+    <title>PlazaVea Mini</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #fafafa;
+        }
+
+        /* ⭐ HEADER */
+        .header {
+            background: #cb292e; 
+            color: white;
+            padding: 12px 20px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+        }
+
+        .logo {
+            height: 60px;
+            object-fit: contain;
+        }
+
+        .header input, .header select {
+            padding: 8px 10px;
+            border: none;
+            border-radius: 6px;
+            background: #ffffff;
+            box-shadow: inset 0 0 3px rgba(0,0,0,0.15);
+        }
+
+        .cart-btn {
+            background: white;
+            color: #d60000;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s ease;
+        }
+
+        .cart-btn:hover {
+            background: #ffeaea;
+        }
+
+        /* SLIDER MEJORADO  */
+        .slider {
+            width: 100%;
+            max-height: 330px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slides {
+            display: flex;
+            transition: transform 1.2s ease-in-out;
+        }
+
+        .slide {
+            min-width: 100%;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 330px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        /* Botones laterales */
+        .prev, .next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.9);
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 10px 13px;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        .prev:hover, .next:hover {
+            background: white;
+            box-shadow: 0 0 8px rgba(0,0,0,0.2);
+        }
+
+        .prev { left: 20px; }
+        .next { right: 20px; }
+
+        /* Puntos del slider */
+        .dots {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .dot {
+            height: 12px;
+            width: 12px;
+            margin: 0 4px;
+            background: #ccc;
+            display: inline-block;
+            border-radius: 50%;
+            transition: 0.3s ease;
+            cursor: pointer;
+        }
+
+        .active-dot {
+            background: #ff0000;
+            transform: scale(1.2);
+        }
+
+        /* ⭐ PRODUCTS */
+        .product-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            padding: 20px;
+            gap: 20px;
+        }
+
+        .product {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: 0.2s ease;
+        }
+
+        .product:hover {
+            transform: translateY(-4px);
+        }
+
+        .product img {
+            width: 100%;
+            height: 150px;
+            object-fit: contain;
+        }
+
+        .product .btn {
+            margin-top: 10px;
+            background: #e60000;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .product .btn:hover {
+            background: #c00000;
+        }
+
+        /* ⭐ CARRITO */
+        .carrito {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 330px;
+            height: 100%;
+            background: #fff;
+            box-shadow: -4px 0 12px rgba(0,0,0,0.2);
+            padding: 20px;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            z-index: 900;
+        }
+
+        .carrito:not(.oculto) {
+            transform: translateX(0);
+        }
+
+        .cerrar-carrito {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: #ff3b30;
+            border: none;
+            color: white;
+            padding: 7px 11px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 17px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .cerrar-carrito:hover {
+            background: #d12b23;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <img src="logo.png" class="logo" alt="Logo PlazaVea">
+
+    <input type="text" id="search" placeholder="Buscar productos...">
+
+        <!--  CATEGORÍAS  -->
+<select id="category-filter">
+    <option value="todos">Todas las categorías</option>
+
+    <!-- ALMACÉN -->
+    <option value="almacen">Almacén</option>
+
+    <!-- SUPERMERCADO -->
+    <option value="supermercado">Supermercado</option>
+
+    <!-- NAVIDAD -->
+    <option value="navidad">Navidad</option>
+
+    <!-- TECNOLOGÍA -->
+    <option value="tecnologia">Tecnología</option>
+
+    <!-- ELECTROHOGAR -->
+    <option value="electrohogar">Electrohogar</option>
+
+    <!-- MUEBLES -->
+    <option value="muebles">Muebles</option>
+
+    <!-- DORMITORIO -->
+    <option value="dormitorio">Dormitorio</option>
+
+    <!-- MODA MUJER -->
+    <option value="moda-mujer">Moda Mujer</option>
+
+    <!-- MODA HOMBRE -->
+    <option value="moda-hombre">Moda Hombre</option>
+
+    <!-- MODA INFANTIL -->
+    <option value="moda-infantil">Moda Infantil</option>
+
+    <!-- ZAPATILLAS -->
+    <option value="zapatillas">Zapatillas</option>
+
+    <!-- ZAPATOS -->
+    <option value="zapatos">Zapatos</option>
+</select>
+
+
+    <div class="cart-btn" id="btn-carrito" onclick="toggleCarrito()">
+        🛍 Carrito <span id="cart-count">0</span>
+    </div>
+</header>
+
+<!-- ⭐⭐⭐ SLIDER DE PROMOCIONES ⭐⭐⭐ -->
+<div class="slider">
+    <div class="slides">
+        <div class="slide"><img src="ban.png"></div>
+        <div class="slide"><img src="ban2.png"></div>
+        <div class="slide"><img src="ban3.png"></div>
+    </div>
+
+    <button class="prev" onclick="moverSlide(-1)">❮</button>
+    <button class="next" onclick="moverSlide(1)">❯</button>
+
+    <div class="dots">
+        <span class="dot" onclick="irSlide(0)"></span>
+        <span class="dot" onclick="irSlide(1)"></span>
+        <span class="dot" onclick="irSlide(2)"></span>
+    </div>
+</div>
+
+<main>
+    <div id="product-list" class="product-list"></div>
+</main>
+
+<!-- ⭐ CARRITO ⭐ -->
+<aside id="carrito" class="carrito oculto">
+    <button class="cerrar-carrito" onclick="toggleCarrito()">✖</button>
+
+    <h2>🛍 Tu carrito</h2>
+    <div id="cart-items"></div>
+    <h3>Total: S/ <span id="total">0.00</span></h3>
+</aside>
+
+<script src="script.js"></script>
+
+<!-- ⭐⭐⭐ SLIDER JS ⭐⭐⭐ -->
+<script>
+let slideIndex = 0;
+const slides = document.querySelector(".slides");
+const dots = document.querySelectorAll(".dot");
+const totalSlides = document.querySelectorAll(".slide").length;
+
+function mostrarSlide(n) {
+    slideIndex = (n + totalSlides) % totalSlides;
+    slides.style.transform = `translateX(-${slideIndex * 100}%)`;
+
+    dots.forEach(d => d.classList.remove("active-dot"));
+    dots[slideIndex].classList.add("active-dot");
+}
+
+function moverSlide(n) { mostrarSlide(slideIndex + n); }
+function irSlide(n) { mostrarSlide(n); }
+
+setInterval(() => moverSlide(1), 4500);
+mostrarSlide(0);
+</script>
+
+</body>
+</html>
